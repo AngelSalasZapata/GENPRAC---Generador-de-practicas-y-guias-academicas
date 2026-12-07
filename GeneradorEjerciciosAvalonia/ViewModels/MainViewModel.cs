@@ -127,6 +127,18 @@ public partial class MainViewModel : ViewModelBase
         await VistaPreviaWindow.ShowAsync(Owner, ejercicio);
     }
 
+    public async Task EditarEjercicioAsync(EjercicioResumen resumen)
+    {
+        if (Owner is null) return;
+
+        var imagen = Db.ObtenerImagen(resumen.Id);
+        var resultado = await EditarEjercicioWindow.ShowAsync(Owner, resumen, imagen);
+        if (resultado is null) return;
+
+        Db.ActualizarEjercicio(resumen.Id, resultado.Value.Nombre, resultado.Value.Dificultad);
+        MarcarBancoDirty();
+    }
+
     public async Task EliminarEjercicioAsync(int id)
     {
         if (Owner is null) return;

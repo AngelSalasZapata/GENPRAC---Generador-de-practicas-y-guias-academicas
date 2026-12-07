@@ -19,6 +19,7 @@ La base de datos `ejercicios.db` se guarda junto al ejecutable y se crea automá
 - Vista previa en tiempo real del documento y de los ejercicios seleccionados.
 - Configuración opcional de un alto uniforme para todas las imágenes, expresado en centímetros.
 - Banco de ejercicios con búsqueda, filtros y paginación.
+- Edición de la etiqueta (nombre) y la dificultad de cada ejercicio ya agregado.
 - Carga individual y masiva de imágenes.
 - Miniaturas almacenadas en SQLite.
 - Vista previa y generación de documentos con QuestPDF.

@@ -10,7 +10,7 @@
         <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" Margin="25,25,25,5">
             <StackPanel Grid.Column="0" Spacing="4">
                 <TextBlock Text="📚 Banco de Ejercicios" FontSize="24" FontWeight="Bold"/>
-                <TextBlock Text="Agregue, revise y elimine ejercicios con sus imágenes"
+                <TextBlock Text="Agregue, edite, revise y elimine ejercicios con sus imágenes"
                            FontSize="13" Foreground="#7f8c8d"/>
             </StackPanel>
             <Button Classes="action-button" Grid.Column="1" Content="🖼️ Cargar Varios" Height="40" Margin="10,0"
@@ -24,7 +24,7 @@
         <!-- Filtros -->
         <Border Grid.Row="1" Background="White" CornerRadius="10" Margin="25,10,25,5" Padding="15,12">
             <Grid ColumnDefinitions="*,Auto">
-                <TextBox Grid.Column="0" PlaceholderText="🔍 Buscar por nombre..." Height="36"
+                <TextBox Grid.Column="0" PlaceholderText="🔍 Buscar por etiqueta..." Height="36"
                          Text="{Binding Busqueda}" Margin="0,0,10,0"/>
                 <ComboBox Grid.Column="1" Width="160" ItemsSource="{Binding Dificultades}"
                           SelectedItem="{Binding DificultadSeleccionada}"/>

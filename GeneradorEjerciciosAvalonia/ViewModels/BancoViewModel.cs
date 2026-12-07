@@ -56,6 +56,7 @@ public partial class BancoViewModel : ViewModelBase
 
     public void Refrescar()
     {
+        var pagina = PaginaActual;
         _todos = _main.Db.ObtenerEjerciciosLista();
         _main.BancoDirty = false;
 
@@ -65,7 +66,17 @@ public partial class BancoViewModel : ViewModelBase
         foreach (var id in _thumbs.Keys.Where(id => !idsValidos.Contains(id)).ToList())
             _thumbs.Remove(id);
 
+        foreach (var resumen in _todos)
+        {
+            if (_cards.TryGetValue(resumen.Id, out var card))
+            {
+                card.Actualizar(resumen);
+            }
+        }
+
         AplicarFiltro();
+        PaginaActual = pagina;
+        ActualizarPagina();
     }
 
     partial void OnBusquedaChanged(string value) => AplicarFiltro();
@@ -173,6 +184,8 @@ public partial class BancoViewModel : ViewModelBase
     }
 
     public void VerEjercicio(EjercicioResumen resumen) => _ = _main.VerEjercicioAsync(resumen);
+
+    public void EditarEjercicio(EjercicioResumen resumen) => _ = _main.EditarEjercicioAsync(resumen);
 
     public void EliminarEjercicio(EjercicioCardViewModel card) => _ = _main.EliminarEjercicioAsync(card.Id);
 

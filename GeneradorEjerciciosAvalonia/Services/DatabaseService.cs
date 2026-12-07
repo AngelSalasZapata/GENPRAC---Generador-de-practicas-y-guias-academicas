@@ -257,6 +257,17 @@ namespace GeneradorEjerciciosAvalonia.Services
             return result;
         }
 
+        public void ActualizarEjercicio(int id, string nombre, string dificultad)
+        {
+            using var connection = Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = "UPDATE ejercicios SET nombre = $nombre, dificultad = $dificultad WHERE id = $id";
+            command.Parameters.AddWithValue("$nombre", nombre ?? string.Empty);
+            command.Parameters.AddWithValue("$dificultad", dificultad ?? string.Empty);
+            command.Parameters.AddWithValue("$id", id);
+            command.ExecuteNonQuery();
+        }
+
         public void EliminarEjercicio(int id)
         {
             using var connection = Open();
